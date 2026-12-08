@@ -13,16 +13,7 @@ import { startMascot } from './ui/mascot';
 import { startFurHeads } from './ui/furHeads';
 import { CONFIG, OPPOSITE, type Direction } from './game/config';
 import { FUR_PALETTES, DEFAULT_FUR_COLOR, type FurColorId } from './game/draw';
-import { isAuthConfigured, signIn, signOut, signUp, watchAccount, type Account } from './auth/firebase';
-import {
-  describeAuthError,
-  errorCode,
-  hasErrors,
-  type FieldErrors,
-  validateSignIn,
-  validateSignUp,
-} from './auth/validation';
-import { bindAuthForm, type AuthForm } from './ui/authForm';
+import { signOut, watchAccount, type Account } from './auth/firebase';
 import { bindRanking } from './ui/ranking';
 import * as cloud from './data/cloud';
 import { buildMatch, newProfile, type UserProfile } from './data/schema';
@@ -35,15 +26,9 @@ const $ = <T extends HTMLElement>(id: string): T => {
   return el as T;
 };
 
-const screenSignup = $('screen-signup');
-const screenLogin = $('screen-login');
 const screenColor = $('screen-color');
 const screenGame = $('screen-game');
 const screenRanking = $('screen-ranking');
-const signupFormEl = $<HTMLFormElement>('signup-form');
-const loginFormEl = $<HTMLFormElement>('login-form');
-const btnGoLogin = $<HTMLButtonElement>('btn-go-login');
-const btnGoSignup = $<HTMLButtonElement>('btn-go-signup');
 const colorPlayerName = $('color-player-name');
 const btnLogoutColor = $<HTMLButtonElement>('btn-logout-color');
 const colorOptions = $('color-options');
@@ -76,10 +61,8 @@ const dpadButtons = [...dpad.querySelectorAll<HTMLButtonElement>('[data-dir]')];
 /* ----------------------------------------------------------------- estado -- */
 
 /** 'boot': nenhuma tela ainda, enquanto o Firebase diz se há alguém logado. */
-type AppScreen = 'boot' | 'signup' | 'login' | 'color' | 'game' | 'ranking';
+type AppScreen = 'boot' | 'color' | 'game' | 'ranking';
 
-const signupForm = bindAuthForm(signupFormEl, 'Cadastrando…');
-const loginForm = bindAuthForm(loginFormEl, 'Entrando…');
 const rankingView = bindRanking($<HTMLOListElement>('ranking-list'), $('ranking-status'));
 
 /** Conta logada; o nome dela é o nome do jogador no HUD. */
@@ -113,6 +96,7 @@ let stopFurHeads: (() => void) | null = null;
  * na padrão.
  */
 let selectedColorId: FurColorId = DEFAULT_FUR_COLOR;
+const loginUrl = new URL('../login/', import.meta.url).href;
 
 const renderer = new Renderer(board);
 const game = new Game({
@@ -214,8 +198,6 @@ function applyShake(now: number): void {
 }
 
 function showScreen(screen: AppScreen): void {
-  screenSignup.classList.toggle('is-active', screen === 'signup');
-  screenLogin.classList.toggle('is-active', screen === 'login');
   screenColor.classList.toggle('is-active', screen === 'color');
   screenGame.classList.toggle('is-active', screen === 'game');
   screenRanking.classList.toggle('is-active', screen === 'ranking');
@@ -441,7 +423,7 @@ async function openRanking(from: 'color' | 'game'): Promise<void> {
 
 /* --------------------------------------------------------------- acesso -- */
 
-/** Entrou (cadastro, login ou sessão salva): segue direto para a cor. */
+/** Entrou (login ou sessão salva): segue para a escolha de cor. */
 function enterAs(next: Account): void {
   if (account?.uid !== next.uid) {
     sessionRecord = 0; // recorde é por conta
@@ -452,49 +434,19 @@ function enterAs(next: Account): void {
   account = next;
   hudPlayer.textContent = next.name;
   colorPlayerName.textContent = next.name;
-  signupForm.clear();
-  loginForm.clear();
   showScreen('color');
-}
-
-function showAuth(screen: 'signup' | 'login'): void {
-  showScreen(screen);
-  (screen === 'signup' ? signupForm : loginForm).focusFirst();
 }
 
 async function logout(): Promise<void> {
   stopRound();
   cloud.disconnect();
-  account = null; // antes do signOut, para o watchAccount não navegar de novo
-  showAuth('login');
+  account = null;
   try {
     await signOut();
   } catch {
-    /* a tela já voltou para Entrar; no pior caso a sessão reaparece ao reabrir */
+    /* A próxima abertura continuará protegida pela verificação da sessão. */
   }
-}
-
-async function submitAuth(
-  form: AuthForm,
-  errors: FieldErrors,
-  request: () => Promise<Account>,
-): Promise<void> {
-  form.showMessage('');
-  form.showErrors(errors);
-  if (hasErrors(errors)) return;
-
-  audio.unlock(); // gesto do usuário: hora de liberar o áudio
-  (document.activeElement as HTMLElement | null)?.blur(); // fecha o teclado do celular
-  form.setBusy(true);
-  try {
-    enterAs(await request());
-  } catch (error) {
-    const failure = describeAuthError(errorCode(error));
-    if (failure.field) form.showErrors({ [failure.field]: failure.message });
-    else form.showMessage(failure.message);
-  } finally {
-    form.setBusy(false);
-  }
+  window.location.assign(loginUrl);
 }
 
 /* ------------------------------------------------------- loop principal -- */
@@ -518,20 +470,6 @@ function frame(now: number): void {
 
 /* ---------------------------------------------------------------- eventos -- */
 
-signupFormEl.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const values = signupForm.values();
-  void submitAuth(signupForm, validateSignUp(values), () => signUp(values));
-});
-
-loginFormEl.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const values = loginForm.values();
-  void submitAuth(loginForm, validateSignIn(values), () => signIn(values));
-});
-
-btnGoLogin.addEventListener('click', () => showAuth('login'));
-btnGoSignup.addEventListener('click', () => showAuth('signup'));
 btnLogoutColor.addEventListener('click', () => void logout());
 
 colorOptions.addEventListener('click', (event) => {
@@ -626,29 +564,22 @@ applyColorway(DEFAULT_COLORWAY);
 
 setSoundIcon();
 
-if (!isAuthConfigured) {
-  for (const form of [signupForm, loginForm]) {
-    form.showMessage(describeAuthError('auth/not-configured').message);
-  }
-}
-
-// Sessão salva entra direto; sem sessão, a primeira tela é o cadastro.
+// /game é uma rota protegida; sem sessão, a pessoa vai ao formulário público.
 showScreen('boot');
 let booted = false;
 watchAccount((current) => {
   if (!booted) {
     booted = true;
     if (current) enterAs(current);
-    else showAuth('signup');
+    else window.location.replace(loginUrl);
     return;
   }
-  // Depois da abertura, cadastro e login navegam sozinhos (ver submitAuth).
-  // Aqui só interessa a sessão que caiu por fora (expirou, saiu em outra aba).
+  // A sessão pode expirar ou ser encerrada em outra aba.
   if (!current && account) {
     stopRound();
     cloud.disconnect();
     account = null;
-    showAuth('login');
+    window.location.replace(loginUrl);
   }
 });
 fitBoard();

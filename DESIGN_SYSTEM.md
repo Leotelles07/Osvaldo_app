@@ -134,7 +134,7 @@ Resultado: o jogo se lê exatamente igual nas sete cores.
 
 ## 5. Tipografia
 
-**Baloo 2**, variável, auto-hospedada em `public/fonts/baloo2-latin.woff2`
+**Baloo 2**, variável, auto-hospedada em `src/assets/baloo2-latin.woff2`
 (33 KB, pesos 400–800). Arredondada e bojuda, irmã do lettering do logotipo.
 Auto-hospedar evita uma requisição a terceiros e mantém o jogo abrindo rápido
 em rede ruim.

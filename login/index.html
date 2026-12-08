@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#db016b" />
+    <meta name="description" content="Entre ou crie sua conta para jogar Osvaldo Games." />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <title>Login — Osvaldo Games</title>
+  </head>
+  <body>
+    <div id="app">
+      <main id="screen-login" class="screen screen--auth is-active">
+        <div class="start-card auth-card">
+          <img class="login-mascot" src="../brand/mascote.svg" alt="" />
+          <a class="login-brand" href="../home/" aria-label="Voltar para a página inicial"><img src="../brand/logo.svg" alt="Osvaldo Games" /></a>
+          <h1 class="auth-title">Entrar</h1>
+          <form id="login-form" class="start-form" autocomplete="on" novalidate>
+            <label class="field"><span class="field__label">E-mail</span><input class="field__input" type="email" name="email" inputmode="email" placeholder="voce@exemplo.com" enterkeyhint="next" autocomplete="email" autocapitalize="off" spellcheck="false" required /><span class="field__error" aria-live="polite" hidden></span></label>
+            <label class="field"><span class="field__label">Senha</span><input class="field__input" type="password" name="password" placeholder="Sua senha" enterkeyhint="go" autocomplete="current-password" required /><span class="field__error" aria-live="polite" hidden></span></label>
+            <p class="form-message" data-form-message role="alert" hidden></p>
+            <button class="btn btn--primary" type="submit">Entrar</button>
+          </form>
+          <div class="auth-switch"><span class="auth-switch__text">Ainda não tem acesso?</span><button id="btn-go-signup" class="btn btn--ghost" type="button">Cadastre-se</button></div>
+        </div>
+      </main>
+      <main id="screen-signup" class="screen screen--auth" hidden>
+        <div class="start-card auth-card">
+          <img class="login-mascot" src="../brand/mascote.svg" alt="" />
+          <a class="login-brand" href="../home/" aria-label="Voltar para a página inicial"><img src="../brand/logo.svg" alt="Osvaldo Games" /></a>
+          <h1 class="auth-title">Crie seu acesso</h1>
+          <form id="signup-form" class="start-form" autocomplete="on" novalidate>
+            <label class="field"><span class="field__label">Seu nome</span><input class="field__input" type="text" name="name" maxlength="14" placeholder="Como podemos te chamar?" enterkeyhint="next" autocomplete="nickname" autocapitalize="words" spellcheck="false" required /><span class="field__error" aria-live="polite" hidden></span></label>
+            <label class="field"><span class="field__label">E-mail</span><input class="field__input" type="email" name="email" inputmode="email" placeholder="voce@exemplo.com" autocomplete="email" autocapitalize="off" spellcheck="false" required /><span class="field__error" aria-live="polite" hidden></span></label>
+            <label class="field"><span class="field__label">Senha</span><input class="field__input" type="password" name="password" minlength="6" placeholder="Mínimo de 6 caracteres" autocomplete="new-password" required /><span class="field__error" aria-live="polite" hidden></span></label>
+            <p class="form-message" data-form-message role="alert" hidden></p>
+            <button class="btn btn--primary" type="submit">Cadastre</button>
+          </form>
+          <div class="auth-switch"><span class="auth-switch__text">Já tem cadastro?</span><button id="btn-go-login" class="btn btn--ghost" type="button">Entrar</button></div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="../src/login.ts"></script>
+  </body>
+</html>
