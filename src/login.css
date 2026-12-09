@@ -1,0 +1,24 @@
+@import './styles/tokens.css';
+@import './styles.css';
+
+.login-mascot {
+  display: block;
+  width: min(150px, 40%);
+  height: auto;
+  margin: 0 auto var(--space-2);
+}
+
+.login-brand {
+  display: block;
+  width: min(220px, 70%);
+  margin: 0 auto var(--space-2);
+}
+
+.login-brand img {
+  display: block;
+  width: 100%;
+}
+
+#screen-signup[hidden] {
+  display: none;
+}

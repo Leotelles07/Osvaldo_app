@@ -16,7 +16,11 @@ export default defineConfig({
     assetsInlineLimit: 8192,
     rollupOptions: {
       input: {
-        // O jogo e a página do Design System, que compartilham os mesmos tokens.
+        // Cada rota tem um documento próprio para funcionar no GitHub Pages.
+        home: resolve(__dirname, 'home/index.html'),
+        login: resolve(__dirname, 'login/index.html'),
+        game: resolve(__dirname, 'game/index.html'),
+        // A raiz encaminha visitantes à página inicial.
         main: resolve(__dirname, 'index.html'),
         designSystem: resolve(__dirname, 'design-system.html'),
       },

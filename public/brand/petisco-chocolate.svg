@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -110 220 220">
+  <!-- Chocolate do jogo: mesma geometria de drawChocolate em src/game/draw.ts. -->
+  <rect x="-62.5" y="-87.5" width="125" height="175" rx="14" fill="#3b1f14" stroke="#140905" stroke-width="8.75" stroke-linejoin="round"/>
+  <rect x="-47.5" y="-72.5" width="40" height="40" fill="#5a3221"/>
+  <rect x="-47.5" y="-72.5" width="40" height="8.8" fill="#74432c"/>
+  <rect x="7.5" y="-72.5" width="40" height="40" fill="#5a3221"/>
+  <rect x="7.5" y="-72.5" width="40" height="8.8" fill="#74432c"/>
+  <rect x="-47.5" y="-17.5" width="40" height="40" fill="#5a3221"/>
+  <rect x="-47.5" y="-17.5" width="40" height="8.8" fill="#74432c"/>
+  <rect x="7.5" y="-17.5" width="40" height="40" fill="#5a3221"/>
+  <rect x="7.5" y="-17.5" width="40" height="8.8" fill="#74432c"/>
+  <path d="M-62.5 87.5L-62.5 8.75L-50 -1.25L-37.5 8.75L-25 -1.25L-12.5 8.75L0 -1.25L12.5 8.75L25 -1.25L37.5 8.75L50 -1.25L62.5 8.75L62.5 87.5Z" fill="#b3202a" stroke="#4f0c11" stroke-width="17.5" stroke-linejoin="round" paint-order="stroke"/>
+  <rect x="-62.5" y="42" width="125" height="12.25" fill="#f2c14e"/>
+</svg>

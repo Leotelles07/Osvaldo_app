@@ -80,6 +80,9 @@ O terminal mostra dois endereços:
   que é a experiência principal do jogo. (O IP muda de rede para rede; use o
   que o seu terminal imprimir.)
 
+As páginas locais também têm URLs próprias: `/home/`, `/login/` e
+`/game/`. A raiz encaminha para a página inicial.
+
 Para parar o servidor: `Ctrl+C`.
 
 O cadastro e o login já funcionam direto do `npm run dev`: a configuração do
@@ -203,7 +206,13 @@ Pages** a cada push na branch `main`: instala, roda os testes, faz o build e
 sobe a pasta `dist/`.
 
 Para ativar (uma vez só): **Settings → Pages → Source: GitHub Actions**.
-O jogo fica disponível em `https://leotelles07.github.io/Osvaldo_app/`.
+O site fica disponível em `https://leotelles07.github.io/Osvaldo_app/` e
+encaminha para a página inicial. As páginas também podem ser abertas
+diretamente em:
+
+- Home: `https://leotelles07.github.io/Osvaldo_app/home/`
+- Login e cadastro: `https://leotelles07.github.io/Osvaldo_app/login/`
+- Jogo: `https://leotelles07.github.io/Osvaldo_app/game/`
 
 > O build usa caminhos relativos (`base: './'` em
 > [`vite.config.ts`](vite.config.ts)), então a mesma pasta `dist/` funciona

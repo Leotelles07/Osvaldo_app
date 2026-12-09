@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#69bbc6" />
+    <meta name="description" content="Conheça Osvaldo Games e venha jogar com o Osvaldo." />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../src/home.css" />
+    <title>Osvaldo Games — Home</title>
+  </head>
+  <body class="home-page">
+    <header class="home-header">
+      <a class="home-brand" href="./" aria-label="Osvaldo Games, página inicial">
+        <img src="../brand/logo-preto.svg" data-local-asset="../public/brand/logo-preto.svg" alt="Osvaldo Games" />
+      </a>
+      <a class="home-login" href="../login/">Login</a>
+    </header>
+    <main class="home-main">
+      <section class="home-hero" aria-labelledby="home-title">
+        <div class="home-copy">
+          <p class="home-eyebrow"><span aria-hidden="true">✦</span> Uma aventura de rabinho abanando</p>
+          <h1 id="home-title">Oi! Eu sou o <span>Osvaldo.</span></h1>
+          <p class="home-description">Um cachorrinho linguiça, muitos petiscos pelo caminho e uma aventura que fica melhor a cada partida.</p>
+          <a class="home-cta" href="../login/">Entrar para jogar <span aria-hidden="true">→</span></a>
+          <p class="home-note">Já tem uma conta? Entre e continue de onde parou.</p>
+        </div>
+        <div class="home-art" aria-label="Osvaldo, o cachorrinho do jogo">
+          <span class="home-badge home-badge--beef" aria-hidden="true"><img src="../brand/petisco-carne.svg" data-local-asset="../public/brand/petisco-carne.svg" alt="" /></span>
+          <span class="home-badge home-badge--chocolate" aria-hidden="true"><img src="../brand/petisco-chocolate.svg" data-local-asset="../public/brand/petisco-chocolate.svg" alt="" /></span>
+          <div class="home-art__blob"></div>
+          <img class="home-mascot" src="../brand/mascote.svg" data-local-asset="../public/brand/mascote.svg" alt="Osvaldo, um dachshund arlequim" />
+          <span class="home-treat" aria-hidden="true">🦴</span>
+        </div>
+      </section>
+      <section class="home-invitation" aria-label="Sobre o jogo">
+        <span class="home-invitation__icon" aria-hidden="true">🐾</span>
+        <p>Desvie, pegue os petiscos e cuide para não morder o próprio rabo.</p>
+        <a href="../login/">Vamos nessa <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+    <footer class="home-footer">
+      <span>Feito com carinho para quem ama cachorros.</span>
+      <span>Osvaldo Games</span>
+      <p class="home-footer__credits">Idealizado por <a href="https://www.instagram.com/pacavichi/" target="_blank" rel="noopener noreferrer">@pacavichi</a> e construído por <a href="https://www.instagram.com/_telles_leo/" target="_blank" rel="noopener noreferrer">@_telles_leo</a></p>
+    </footer>
+    <script>
+      if (window.location.protocol === 'file:') {
+        document.querySelectorAll('[data-local-asset]').forEach((image) => {
+          image.src = image.dataset.localAsset;
+        });
+      }
+    </script>
+  </body>
+</html>
