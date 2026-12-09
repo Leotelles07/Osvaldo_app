@@ -183,7 +183,7 @@ body.home-page {
   animation: home-float 3.6s ease-in-out infinite;
 }
 
-.home-spark,
+.home-badge,
 .home-treat {
   position: absolute;
   z-index: 2;
@@ -193,20 +193,26 @@ body.home-page {
   box-shadow: 3px 3px 0 var(--home-ink);
 }
 
-.home-spark {
+.home-badge {
   width: 56px;
   height: 56px;
   border-radius: 50%;
   background: #e8e842;
-  font-size: 1.7rem;
 }
 
-.home-spark--one {
+/* Petiscos do jogo (public/brand/petisco-*.svg) dentro dos selos. */
+.home-badge img {
+  display: block;
+  width: 78%;
+  height: auto;
+}
+
+.home-badge--beef {
   top: 13%;
   left: 4%;
 }
 
-.home-spark--two {
+.home-badge--chocolate {
   right: 5%;
   bottom: 20%;
   width: 46px;
@@ -258,11 +264,30 @@ body.home-page {
 
 .home-footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px 16px;
   margin-top: 28px;
   font-size: 0.83rem;
   font-weight: 700;
+}
+
+.home-footer__credits {
+  flex-basis: 100%;
+  margin: 0;
+  font-weight: 600;
+}
+
+.home-footer__credits a {
+  color: inherit;
+  font-weight: 800;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.home-footer__credits a:focus-visible {
+  outline: 3px solid var(--home-paper);
+  outline-offset: 3px;
 }
 
 @keyframes home-float {
@@ -314,13 +339,21 @@ body.home-page {
     width: min(72vw, 310px);
   }
 
-  .home-spark--one {
-    left: 13%;
+  /* Selos na borda do círculo, fora da orelha e da língua do Osvaldo. */
+  .home-badge--beef {
+    top: 4%;
+    left: 6%;
   }
 
-  .home-spark--two,
+  .home-badge--chocolate {
+    right: 8%;
+    bottom: 10%;
+  }
+
+  /* Acima do focinho, na borda do círculo, sem cobrir o rosto do Osvaldo. */
   .home-treat {
-    right: 12%;
+    top: 0;
+    right: 10%;
   }
 
   .home-invitation {
@@ -339,6 +372,8 @@ body.home-page {
   }
 
   .home-footer {
+    flex-direction: column;
+    gap: 6px;
     margin-top: 22px;
     font-size: 0.75rem;
   }

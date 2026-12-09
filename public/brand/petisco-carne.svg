@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -110 220 220">
+  <!-- Carne do jogo: mesma geometria de drawBeef em src/game/draw.ts. -->
+  <path d="M-95 -10C-100 -78 -10 -88 38 -62C98 -35 106 38 55 64C10 88 -90 62 -95 -10Z" fill="#f6dfcf" stroke="#5c2419" stroke-width="17.5" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M-95 -10C-100 -78 -10 -88 38 -62C98 -35 106 38 55 64C10 88 -90 62 -95 -10Z" fill="#c63a2e" transform="translate(3 0) scale(0.8 0.76)"/>
+  <path d="M-15 -40Q20 -20 50 -30M-5 15Q25 35 55 20" fill="none" stroke="#ec9a8c" stroke-width="7.88" stroke-linecap="round"/>
+  <circle cx="-45" cy="-8" r="18" fill="#fff7ea" stroke="#5c2419" stroke-width="8.75"/>
+</svg>
